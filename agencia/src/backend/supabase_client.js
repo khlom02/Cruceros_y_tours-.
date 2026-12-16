@@ -135,6 +135,32 @@ export const fetchSpecialServiceByKey = async ({ id, tipo } = {}) => {
 };
 
 // ============================================
+// OBTENER PRODUCTOS RELACIONADOS (misma categoría, excluyendo actual)
+// ============================================
+export const fetchRelatedProducts = async (categoryId, excludeId, limit = 3) => {
+  try {
+    const { data, error } = await supabase
+      .from("productos")
+      .select("id, titulo, descripcion, precio, imagen, ubicacion, rating, fecha_inicio, fecha_fin, color_fondo")
+      .eq("categoria_id", categoryId)
+      .neq("id", excludeId)
+      .eq("activo", true)
+      .order("fecha_creacion", { ascending: false })
+      .limit(limit);
+
+    if (error) {
+      console.error("Error al obtener productos relacionados:", error);
+      return [];
+    }
+
+    return data || [];
+  } catch (err) {
+    console.error("Error inesperado al obtener productos relacionados:", err);
+    return [];
+  }
+};
+
+// ============================================
 // FUNCIONES PARA PERFIL DE USUARIO
 // ============================================
 export const getUserProfile = async (usuarioId) => {

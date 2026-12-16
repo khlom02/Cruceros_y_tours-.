@@ -1,7 +1,7 @@
 import "../styles/mobileStickyBar.css";
 
 const MobileStickyBar = ({ detalle }) => {
-  const waText = `Hola, quiero información sobre el paquete: ${encodeURIComponent(detalle.title)}`;
+  const waText = encodeURIComponent(`Hola, quiero información sobre el paquete: ${detalle.title}`);
 
   const scrollToReserva = () => {
     const el = document.getElementById("seccion-reserva");
@@ -11,21 +11,21 @@ const MobileStickyBar = ({ detalle }) => {
   };
 
   return (
-    <div className="mobile-sticky-bar">
+    <div className="mobile-sticky-bar" role="region" aria-label="Acciones de reserva">
       <a
         href={`https://wa.me/584142783669?text=${waText}`}
         className="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa"
         target="_blank"
         rel="noopener noreferrer"
       >
-        💬 WhatsApp
+        <span aria-hidden="true">💬</span> WhatsApp
       </a>
       <button
         type="button"
         className="mobile-sticky-bar__btn mobile-sticky-bar__btn--cta"
         onClick={scrollToReserva}
       >
-        Solicitar información
+        <span aria-hidden="true">✈</span> Cotizar
       </button>
     </div>
   );

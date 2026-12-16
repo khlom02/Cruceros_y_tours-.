@@ -1,5 +1,13 @@
+import { useMemo } from "react";
 import "../styles/infoSection.css";
 import DetallesNavieras from "./detalles_navieras.jsx";
+
+const sanitizeText = (text = "") =>
+  text
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 
 const InfoSection = ({ detalle, detalleTipo, isSpecialService }) => {
   const hasHighlights = detalle.highlights && detalle.highlights.length > 0;
@@ -9,11 +17,22 @@ const InfoSection = ({ detalle, detalleTipo, isSpecialService }) => {
 
   const isEmpty = !hasHighlights && !hasAmenities && !hasDescription && !hasServiceInfo && detalleTipo !== "crucero";
 
+  const cleanDescription = useMemo(() => sanitizeText(detalle.description), [detalle.description]);
+
   if (isEmpty) return null;
 
   return (
     <section id="seccion-info" className="info-section">
-      <h2 className="info-section__title">Información del paquete</h2>
+      <header className="detalles-section-head">
+        <span className="detalles-eyebrow">Todo lo que incluye</span>
+        <h2>Información del viaje</h2>
+      </header>
+
+      {hasDescription && (
+        <div className="info-section__intro">
+          <p style={{ whiteSpace: 'pre-line' }}>{cleanDescription}</p>
+        </div>
+      )}
 
       <div className="info-section__grid">
         {hasHighlights && (
@@ -21,8 +40,8 @@ const InfoSection = ({ detalle, detalleTipo, isSpecialService }) => {
             <h3 className="info-section__card-title">Destacados</h3>
             <ul className="info-section__list">
               {detalle.highlights.map((item, i) => (
-                <li key={i} className="info-section__list-item">
-                  <span className="info-section__check">✓</span>
+                <li key={`highlight-${i}`} className="info-section__list-item">
+                  <span className="info-section__mark" aria-hidden="true">✓</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -33,11 +52,11 @@ const InfoSection = ({ detalle, detalleTipo, isSpecialService }) => {
         {hasAmenities && (
           <div className="info-section__card">
             <h3 className="info-section__card-title">Servicios incluidos</h3>
-            <ul className="info-section__list">
+            <ul className="info-section__chips">
               {detalle.amenities.map((item, i) => (
-                <li key={i} className="info-section__list-item">
-                  <span className="info-section__dot">•</span>
-                  <span>{item}</span>
+                <li key={`amenity-${i}`} className="info-section__chip">
+                  <span aria-hidden="true">✓</span>
+                  {item}
                 </li>
               ))}
             </ul>
@@ -49,8 +68,8 @@ const InfoSection = ({ detalle, detalleTipo, isSpecialService }) => {
             <h3 className="info-section__card-title">Información del servicio</h3>
             <ul className="info-section__list">
               {detalle.serviceInfo.map((item, i) => (
-                <li key={i} className="info-section__list-item">
-                  <span className="info-section__dot">•</span>
+                <li key={`service-${i}`} className="info-section__list-item">
+                  <span className="info-section__mark" aria-hidden="true">•</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -70,12 +89,6 @@ const InfoSection = ({ detalle, detalleTipo, isSpecialService }) => {
             cabinaSingle={detalle.cabinaSingle}
             viajandoConNinos={detalle.viajandoConNinos}
           />
-        </div>
-      )}
-
-      {hasDescription && (
-        <div className="info-section__desc">
-          <p>{detalle.description}</p>
         </div>
       )}
     </section>

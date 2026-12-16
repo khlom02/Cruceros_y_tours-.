@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import SEO from './SEO.jsx';
 import "../styles/detalles.css";
 import "../styles/card-base.css";
@@ -95,6 +95,29 @@ const Detalles = () => {
     const { user } = useAuth();
 
     useEffect(() => {
+        const header = document.querySelector(".site-header");
+        if (!header) return;
+
+        const actualizarOffset = () => {
+            document.documentElement.style.setProperty(
+                "--detail-header-offset",
+                `${header.offsetHeight}px`
+            );
+        };
+
+        actualizarOffset();
+
+        if (typeof ResizeObserver === "undefined") {
+            window.addEventListener("resize", actualizarOffset);
+            return () => window.removeEventListener("resize", actualizarOffset);
+        }
+
+        const observer = new ResizeObserver(actualizarOffset);
+        observer.observe(header);
+        return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
         let mounted = true;
 
         const load = async () => {
@@ -167,7 +190,12 @@ const Detalles = () => {
     if (loading) {
         return (
             <div className="detalles-page">
-                <div className="detalles-state">Cargando detalles...</div>
+                <div className="detalles-shell">
+                    <div className="detalles-state detalles-state--loading" role="status" aria-live="polite">
+                        <span className="detalles-state__spinner" aria-hidden="true" />
+                        <p>Preparando tu experiencia...</p>
+                    </div>
+                </div>
             </div>
         );
     }
@@ -175,7 +203,13 @@ const Detalles = () => {
     if (error) {
         return (
             <div className="detalles-page">
-                <div className="detalles-state">{error}</div>
+                <div className="detalles-shell">
+                    <div className="detalles-state" role="alert">
+                        <span className="detalles-state__icon" aria-hidden="true">✦</span>
+                        <p>{error}</p>
+                        <Link to="/" className="detalles-state__link">Volver al inicio</Link>
+                    </div>
+                </div>
             </div>
         );
     }
@@ -190,8 +224,8 @@ const Detalles = () => {
                     canonical={`/detalles?id=${detalleId}`}
                     image={postInstagram.media_urls?.[0]}
                 />
-                <div className="detalles-page">
-                    <InstagramDetailView post={postInstagram} />
+                <div className="detalles-page detalles-page--instagram">
+                    <InstagramDetailView key={postInstagram.id} post={postInstagram} />
                 </div>
             </>
         );
@@ -200,7 +234,9 @@ const Detalles = () => {
     if (!detalle) {
         return (
             <div className="detalles-page">
-                <div className="detalles-state">No hay informacion disponible.</div>
+                <div className="detalles-shell">
+                    <div className="detalles-state">No hay informacion disponible.</div>
+                </div>
             </div>
         );
     }
@@ -220,6 +256,8 @@ const Detalles = () => {
         "seccion-instalaciones": hasFacilities,
     };
 
+    const heroImage = detalle.gallery?.[0];
+
     return (
         <>
             <SEO
@@ -228,96 +266,146 @@ const Detalles = () => {
                 canonical={`/detalles?id=${detalleId}${detalleTipo ? `&tipo=${detalleTipo}` : ''}`}
                 image={detalle?.gallery?.[0] || undefined}
             />
-            <div className="detalles-page">
+            <div className={`detalles-page${isDestino ? ' detalles-page--destino' : ''}`}>
+                <div className="detalles-shell">
 
-                {isDestino ? (
-                    <>
-                        <div className="detalles-destino-header">
-                            <h1 className="detalles-destino-titulo">{detalle.title}</h1>
-                            {detalle.description && (
-                                <p className="detalles-destino-desc">{detalle.description}</p>
-                            )}
-                        </div>
+                    {isDestino ? (
+                        <>
+                            <nav className="detalles-breadcrumb" aria-label="Migas de pan">
+                                <Link to="/">Inicio</Link>
+                                <span aria-hidden="true">/</span>
+                                <Link to="/destinos">Destinos</Link>
+                                <span aria-hidden="true">/</span>
+                                <span aria-current="page">{detalle.title}</span>
+                            </nav>
 
-                        {hasAlojamientos ? (
-                            <AlojamientoGrid>
-                                {detalle.alojamientos.map((alo) => (
-                                    <AlojamientoCard key={alo.id} alojamiento={alo} />
-                                ))}
-                            </AlojamientoGrid>
-                        ) : (
-                            <div className="detalles-state">
-                                No hay opciones de alojamiento disponibles para este destino.
-                            </div>
-                        )}
-                    </>
-                ) : (
-                    <>
-                        <ProductHero detalle={detalle} />
-                        <AnchorNav visibleSections={visibleSections} />
-                        <div className="detalles-grid">
-                            <div className="detalles-content">
-                                <InfoSection
-                                    detalle={detalle}
-                                    detalleTipo={detalleTipo}
-                                    isSpecialService={isSpecialService}
-                                />
-
-                                {hasRooms && (
-                                    <div id="seccion-cabinas">
-                                        <Rooms
-                                            serviceType={isSpecialService ? detalleTipo : ""}
-                                            rooms={!isSpecialService ? detalle.rooms : undefined}
-                                            title={
-                                                isSpecialService
-                                                    ? "Nuestros socios"
-                                                    : detalle.rooms?.length > 0
-                                                        ? "Cabinas y opciones disponibles"
-                                                        : ""
-                                            }
-                                            subtitle={
-                                                isSpecialService
-                                                    ? "Selecciona la alternativa que mejor se ajuste a tu plan."
-                                                    : detalle.rooms?.length > 0
-                                                        ? "Elige la opcion que mejor se adapte a tu viaje."
-                                                        : ""
-                                            }
-                                        />
-                                    </div>
+                            <section className="detalles-destino-hero">
+                                {heroImage && (
+                                    <img
+                                        className="detalles-destino-hero__img"
+                                        src={heroImage}
+                                        alt={`${detalle.title} — imagen principal`}
+                                        loading="eager"
+                                        decoding="async"
+                                    />
                                 )}
-
-                                {hasItinerarios && (
-                                    <div id="seccion-itinerario">
-                                        <Timeline itinerarios={detalle.itinerarios} />
-                                    </div>
-                                )}
-
-                                {hasFacilities && (
-                                    <section id="seccion-instalaciones" className="detalles-section">
-                                        <h2>Instalaciones</h2>
-                                        <div className="detalles-facilities">
-                                            {detalle.facilities.map((facility, index) => (
-                                                <div
-                                                    key={`${detalle.id}-facility-${index}`}
-                                                    className="detalles-facility"
-                                                >
-                                                    {facility}
-                                                </div>
-                                            ))}
+                                <div className="detalles-destino-hero__overlay" />
+                                <div className="detalles-destino-hero__content">
+                                    <span className="detalles-eyebrow">Destino</span>
+                                    <h1 className="detalles-destino-titulo">{detalle.title}</h1>
+                                    {detalle.description && (
+                                        <p className="detalles-destino-desc">{detalle.description}</p>
+                                    )}
+                                    {(hasAlojamientos || detalle.location) && (
+                                        <div className="detalles-destino-meta">
+                                            {hasAlojamientos && (
+                                                <span>
+                                                    {detalle.alojamientos.length} {detalle.alojamientos.length === 1 ? "alojamiento" : "alojamientos"}
+                                                </span>
+                                            )}
+                                            {detalle.location && <span>{detalle.location}</span>}
                                         </div>
-                                    </section>
-                                )}
-                            </div>
+                                    )}
+                                </div>
+                            </section>
 
-                            <div className="detalles-sidebar">
-                                <div id="seccion-reserva">
-                                    <StickyBookingBar user={user} detalle={detalle} />
+                            <section className="detalles-destino-list">
+                                <header className="detalles-section-head">
+                                    <span className="detalles-eyebrow">Dónde dormir</span>
+                                    <h2>Alojamientos disponibles</h2>
+                                    <p>Opciones seleccionadas para completar tu viaje con comodidad.</p>
+                                </header>
+
+                                {hasAlojamientos ? (
+                                    <AlojamientoGrid>
+                                        {detalle.alojamientos.map((alo) => (
+                                            <AlojamientoCard key={alo.id} alojamiento={alo} />
+                                        ))}
+                                    </AlojamientoGrid>
+                                ) : (
+                                    <div className="detalles-state">
+                                        No hay opciones de alojamiento disponibles para este destino.
+                                    </div>
+                                )}
+                            </section>
+                        </>
+                    ) : (
+                        <>
+                            <nav className="detalles-breadcrumb" aria-label="Migas de pan">
+                                <Link to="/">Inicio</Link>
+                                <span aria-hidden="true">/</span>
+                                <span aria-current="page">{detalle.title}</span>
+                            </nav>
+
+                            <ProductHero detalle={detalle} />
+                            <AnchorNav visibleSections={visibleSections} />
+                            <div className="detalles-grid">
+                                <div className="detalles-content">
+                                    <InfoSection
+                                        detalle={detalle}
+                                        detalleTipo={detalleTipo}
+                                        isSpecialService={isSpecialService}
+                                    />
+
+                                    {hasRooms && (
+                                        <div id="seccion-cabinas" className="detalles-section">
+                                            <Rooms
+                                                serviceType={isSpecialService ? detalleTipo : ""}
+                                                rooms={!isSpecialService ? detalle.rooms : undefined}
+                                                title={
+                                                    isSpecialService
+                                                        ? "Nuestros socios"
+                                                        : detalle.rooms?.length > 0
+                                                            ? "Cabinas y opciones disponibles"
+                                                            : ""
+                                                }
+                                                subtitle={
+                                                    isSpecialService
+                                                        ? "Selecciona la alternativa que mejor se ajuste a tu plan."
+                                                        : detalle.rooms?.length > 0
+                                                            ? "Elige la opcion que mejor se adapte a tu viaje."
+                                                            : ""
+                                                }
+                                            />
+                                        </div>
+                                    )}
+
+                                    {hasItinerarios && (
+                                        <div id="seccion-itinerario">
+                                            <Timeline itinerarios={detalle.itinerarios} />
+                                        </div>
+                                    )}
+
+                                    {hasFacilities && (
+                                        <section id="seccion-instalaciones" className="detalles-section">
+                                            <header className="detalles-section-head">
+                                                <span className="detalles-eyebrow">A bordo</span>
+                                                <h2>Instalaciones</h2>
+                                            </header>
+                                            <div className="detalles-facilities">
+                                                {detalle.facilities.map((facility, index) => (
+                                                    <div
+                                                        key={`${detalle.id}-facility-${index}`}
+                                                        className="detalles-facility"
+                                                    >
+                                                        {facility}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </section>
+                                    )}
+                                </div>
+
+                                <div className="detalles-sidebar">
+                                    <div id="seccion-reserva">
+                                        <StickyBookingBar user={user} detalle={detalle} />
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </>
-                )}
+                        </>
+                    )}
 
+                </div>
             </div>
             {!isDestino && <MobileStickyBar detalle={detalle} />}
         </>

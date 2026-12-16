@@ -115,4 +115,20 @@
                      box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   --card-transition-hover: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
                            box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* ══════════════════════════════════════════════════════════════
+     DETAIL SYSTEM — Ficha de viaje / experiencia
+     ══════════════════════════════════════════════════════════════ */
+  --detail-ink: #062a4a;
+  --detail-ink-soft: #0b3a5e;
+  --detail-gold: #c8a24a;
+  --detail-surface: #f4f7f8;
+  --detail-surface-strong: #e9f0f2;
+  --detail-border: rgba(6, 42, 74, 0.12);
+  --detail-radius: 24px;
+  --detail-radius-sm: 14px;
+  --detail-shadow: 0 24px 60px rgba(6, 42, 74, 0.12);
+  --detail-font-display: 'Fraunces', 'Lora', Georgia, serif;
+  --detail-font-body: 'Lora', Georgia, serif;
+  --detail-header-offset: 120px;
 }

@@ -4,6 +4,18 @@
  */
 
 const PRECIO_REGEX = /(?:€|EUR|\$|USD)\s*(\d[\d.,]*)|(?:desde|desde\s*)\s*(?:€|EUR|\$|USD)?\s*(\d[\d.,]*)/i;
+const CATEGORIAS_CONOCIDAS = [
+  { slug: 'cruceros', label: 'Cruceros' },
+  { slug: 'crucerosdestacados', label: 'Cruceros' },
+  { slug: 'vuelos', label: 'Vuelos' },
+  { slug: 'destinos', label: 'Destinos' },
+  { slug: 'destinosnacionales', label: 'Destinos nacionales' },
+  { slug: 'destinosinternacionales', label: 'Destinos internacionales' },
+  { slug: 'trenes', label: 'Trenes' },
+  { slug: 'vehiculos', label: 'Vehículos' },
+  { slug: 'asistencia', label: 'Asistencia' },
+  { slug: 'servicios', label: 'Servicios especiales' },
+];
 const UBICACIONES_CONOCIDAS = [
   'caribe', 'mediterraneo', 'mediterráneo', 'baltico', 'báltico', 'noruegos', 'fiordos',
   'alaska', 'asia', 'japon', 'japón', 'china', 'tailandia', 'vietnam', 'singapur',
@@ -31,49 +43,34 @@ const extraerTitulo = (caption = '') => {
   // Primera línea antes de hashtags o emojis decorativos
   const primera = lineas[0];
   const sinHashtags = primera.split('#')[0].trim();
-  const sinEmojisIniciales = sinHashtags.replace(/^[\s\p{Emoji}]+/u, '').trim();
+  const sinEmojisIniciales = sinHashtags.replace(/^[\s\p{Emoji}\uFE0F\u200D]+/u, '').trim();
+  const sinEmojisFinales = sinEmojisIniciales.replace(/[\s\p{Emoji}\uFE0F\u200D]+$/u, '').trim();
   
-  return sinEmojisIniciales || primera.split('#')[0].trim() || 'Experiencia Instagram';
+  return sinEmojisFinales || sinEmojisIniciales || 'Experiencia Instagram';
 };
 
-const extraerUbicacion = (hashtags = [], caption = '') => {
-  const textoNormalizado = normalizarTexto(caption);
+const extraerUbicacion = (hashtags = []) => {
   const hashtagsNormalizados = hashtags.map(h => normalizarTexto(h));
-  
-  // Buscar en hashtags primero
+
+  // Solo los hashtags son una fuente fiable de ubicación.
+  // Escanear el caption producía falsos positivos (menciones de destino
+  // dentro de una guía genérica).
   for (const tag of hashtagsNormalizados) {
     if (UBICACIONES_CONOCIDAS.some(u => tag.includes(u))) {
-      // Devolver con capitalización bonita
       return tag
         .split(' ')
         .map(p => p.charAt(0).toUpperCase() + p.slice(1))
         .join(' ');
     }
   }
-  
-  // Buscar en caption
-  for (const u of UBICACIONES_CONOCIDAS) {
-    if (textoNormalizado.includes(u)) {
-      return u
-        .split(' ')
-        .map(p => p.charAt(0).toUpperCase() + p.slice(1))
-        .join(' ');
-    }
-  }
-  
-  // Fallback: primer hashtag geográfico aparente
-  const geo = hashtagsNormalizados.find(h => 
-    h.length > 3 && !['cruceros', 'crucerosytours', 'viajes', 'vacaciones', 'oferta', 'descuento'].includes(h)
-  );
-  
-  if (geo) {
-    return geo
-      .split(' ')
-      .map(p => p.charAt(0).toUpperCase() + p.slice(1))
-      .join(' ');
-  }
-  
-  return 'Destino por descubrir';
+
+  return '';
+};
+
+const extraerCategoria = (hashtags = []) => {
+  const normalizados = hashtags.map(h => normalizarTexto(h).replace(/\s/g, ''));
+  const encontrada = CATEGORIAS_CONOCIDAS.find(c => normalizados.includes(c.slug));
+  return encontrada?.label || 'Experiencias';
 };
 
 const extraerPrecio = (caption = '') => {
@@ -96,7 +93,7 @@ const extraerHighlights = (caption = '') => {
   
   for (const linea of lineas.slice(1)) { // Saltar primera línea (título)
     const limpia = linea
-      .replace(/^[\p{Emoji}\s•\-\*]+/u, '') // Quitar emojis/bullets iniciales
+      .replace(/[-•*\p{Emoji}\s]+/u, '') // Quitar emojis/bullets iniciales
       .replace(/#[\p{L}\p{N}_]+/gu, '') // Quitar hashtags
       .trim();
     
@@ -132,7 +129,8 @@ export const instagramToProduct = (post) => {
   const hashtags = Array.isArray(post.hashtags) ? post.hashtags : [];
   
   const titulo = extraerTitulo(caption);
-  const ubicacion = extraerUbicacion(hashtags, caption);
+  const ubicacion = extraerUbicacion(hashtags);
+  const categoria = extraerCategoria(hashtags);
   const precio = extraerPrecio(caption);
   const highlights = extraerHighlights(caption);
   const fechaRelativa = formatearFechaRelativa(post.posted_at);
@@ -151,6 +149,7 @@ export const instagramToProduct = (post) => {
     imagenes,
     titulo,
     ubicacion,
+    categoria,
     fechaInicio: fechaRelativa,
     fechaFin: '',
     precio,

@@ -17,6 +17,8 @@ const AnchorNav = ({ visibleSections }) => {
   );
 
   useEffect(() => {
+    const header = document.querySelector(".site-header");
+    const offset = header ? header.offsetHeight : 0;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -25,7 +27,7 @@ const AnchorNav = ({ visibleSections }) => {
           }
         }
       },
-      { rootMargin: "-120px 0px -60% 0px", threshold: 0 }
+      { rootMargin: `-${offset + 80}px 0px -60% 0px`, threshold: 0 }
     );
 
     for (const { id } of links) {
@@ -55,6 +57,7 @@ const AnchorNav = ({ visibleSections }) => {
               key={id}
               href={`#${id}`}
               className={`anchor-nav__link ${activeId === id ? "anchor-nav__link--active" : ""}`}
+              aria-current={activeId === id ? "true" : undefined}
               onClick={(e) => handleClick(e, id)}
             >
               {label}

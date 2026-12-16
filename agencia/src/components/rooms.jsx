@@ -132,6 +132,12 @@ const serviceRoomsByType = {
 
 const SPECIAL_SERVICES = ["tren", "auto", "asistencia"];
 
+// ─── Acción común: llevar al formulario de reserva ───────────────────────────
+const irAReserva = () => {
+    const seccion = document.getElementById("seccion-reserva");
+    if (seccion) seccion.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 // ─── Icono generico para features de marca ───────────────────────────────────
 const IconCheck = () => (
     <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
@@ -164,7 +170,7 @@ const BrandCard = memo(({ room }) => (
             ))}
         </ul>
 
-        <button className="room-cta" type="button">Cotizar ahora</button>
+        <button className="room-cta" type="button" onClick={irAReserva}>Cotizar ahora</button>
     </article>
 ));
 BrandCard.displayName = "BrandCard";
@@ -195,7 +201,7 @@ const ProductRoomCard = memo(({ room }) => (
             {room.description && (
                 <p className="room-product-desc">{room.description}</p>
             )}
-            <button className="room-cta" type="button">Reservar ahora</button>
+            <button className="room-cta" type="button" onClick={irAReserva}>Reservar ahora</button>
         </div>
     </article>
 ));
@@ -235,6 +241,7 @@ const Rooms = ({ serviceType = "", rooms = [], title = "", subtitle = "" }) => {
         <div className="container container-rooms">
             {(sectionTitle || subtitle) && (
                 <div className="rooms-header">
+                    <span className="rooms-eyebrow">Opciones de viaje</span>
                     {sectionTitle && <h2 className="rooms-title">{sectionTitle}</h2>}
                     {subtitle && <p className="rooms-subtitle">{subtitle}</p>}
                 </div>

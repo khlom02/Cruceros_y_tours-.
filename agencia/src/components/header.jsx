@@ -34,7 +34,7 @@ const Header = React.memo(() => {
 
   return (
     // logo del header
-    <>
+    <header className="site-header">
       {/* Barra de contacto rápido */}
       <div className="header-topbar">
         <a href="tel:+584142783669" className="header-topbar__phone">
@@ -315,7 +315,7 @@ const Header = React.memo(() => {
           </div>
         </div>
       )}
-    </>
+    </header>
   );
 });
 

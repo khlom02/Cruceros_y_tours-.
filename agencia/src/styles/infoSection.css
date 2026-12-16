@@ -1,101 +1,139 @@
 /* ====================================================================== */
-/* InfoSection — Highlights + amenities + descripción unificados */
+/* InfoSection — Descripción editorial + destacados + servicios            */
 /* ====================================================================== */
 
 .info-section {
-  padding-top: 24px;
-  border-top: 1px solid var(--color-primary-transparent);
+  min-width: 0;
 }
 
-.info-section__title {
-  margin: 0 0 16px;
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  color: var(--color-text-primary);
+/* ── Introducción ── */
+.info-section__intro {
+  margin-bottom: clamp(24px, 3vw, 34px);
+  padding-left: clamp(16px, 2.4vw, 24px);
+  border-left: 3px solid var(--color-primary);
 }
 
+.info-section__intro p {
+  margin: 0;
+  max-width: 72ch;
+  font-family: var(--detail-font-body);
+  font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+  line-height: 1.85;
+  color: color-mix(in srgb, var(--detail-ink) 80%, white);
+  white-space: pre-line;
+}
+
+/* ── Grid de bloques ── */
 .info-section__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  gap: clamp(16px, 2.4vw, 22px);
 }
 
 .info-section__card {
-  background: var(--color-background-light);
-  border-radius: var(--border-radius);
-  padding: 20px;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--detail-border);
+  border-radius: var(--detail-radius-sm);
+  background: var(--color-background);
   box-shadow: var(--shadow-sm);
 }
 
 .info-section__card-title {
-  margin: 0 0 12px;
-  font-size: clamp(0.9rem, 1.8vw, 1rem);
-  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: var(--detail-font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--detail-ink);
 }
 
+.info-section__card-title::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--detail-gold);
+  flex-shrink: 0;
+}
+
+/* ── Listas ── */
 .info-section__list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .info-section__list-item {
   display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.info-section__mark {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── Servicios como chips ── */
+.info-section__chips {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
-  line-height: 1.4;
-}
-
-.info-section__check {
-  color: var(--color-primary);
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.info-section__dot {
-  color: var(--color-primary);
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-/* ── Naviera stats ── */
-.info-section__naviera {
-  margin-top: 16px;
-}
-
-/* ── Descripción ── */
-.info-section__desc {
-  margin-top: 16px;
-  padding: 20px;
-  background: var(--color-background-light);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-}
-
-.info-section__desc p {
   margin: 0;
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-  font-size: 0.95rem;
+  padding: 0;
+  list-style: none;
+}
+
+.info-section__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--detail-border);
+  border-radius: 999px;
+  background: var(--detail-surface);
+  font-family: 'Chicago Police', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--detail-ink);
+}
+
+.info-section__chip span {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+/* ── Naviera ── */
+.info-section__naviera {
+  margin-top: clamp(18px, 2.4vw, 24px);
 }
 
 /* ====================================================================== */
-/* RESPONSIVE */
+/* RESPONSIVE                                                             */
 /* ====================================================================== */
 @media (max-width: 768px) {
   .info-section__grid {
     grid-template-columns: 1fr;
   }
 
-  .info-section__card {
-    padding: 16px;
-  }
-
-  .info-section__desc {
-    padding: 16px;
+  .info-section__intro {
+    padding-left: 16px;
   }
 }

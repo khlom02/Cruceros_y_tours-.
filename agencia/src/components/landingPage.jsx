@@ -176,7 +176,7 @@ const LandingPage = () => {
             Conoce a nuestro equipo de expertos en viajes, listos para ayudarte a planificar la aventura de tus sueños.
           </p>
           {/* Miembros del equipo */}
-          <PersonalDeLaAgencia
+          {/* <PersonalDeLaAgencia
             miembros={[
               {
                 imagen: 'https://krpdacuthwpoyuccbihf.supabase.co/storage/v1/object/public/content%20media/agente%20de%20viajes01.jpeg',
@@ -193,7 +193,7 @@ const LandingPage = () => {
                 links: [{ texto: 'Contactar con agente', href: 'https://wa.me/584142783669?text=Hola,%20quiero%20información%20sobre%20un%20viaje' }],
               },
             ]}
-          />
+          /> */}
           
           <div style={{
             display: 'flex',

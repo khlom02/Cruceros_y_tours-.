@@ -1,426 +1,345 @@
+/* ====================================================================== */
+/* ROOMS — Cabinas, opciones y socios                                     */
+/* ====================================================================== */
+
 .container-rooms {
-	padding: 24px 0 48px;
-	font-family: "Chicago Police", sans-serif;
-	color: var(--color-text-primary);
-	content-visibility: auto;
-	contain-intrinsic-size: 1px 520px;
+  padding: 0;
+  font-family: var(--detail-font-body);
+  color: var(--detail-ink);
 }
 
+/* ── Cabecera ── */
 .rooms-header {
-	max-width: 980px;
-	margin: 0 auto 18px;
-	padding: 0 8px;
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
+}
+
+.rooms-eyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-family: 'Chicago Police', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--detail-gold);
 }
 
 .rooms-title {
-	margin: 0 0 6px;
-	font-size: clamp(18px, 2.2vw, 24px);
-	color: var(--color-text-primary);
+  margin: 0 0 4px;
+  font-family: var(--detail-font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--detail-ink);
 }
 
 .rooms-subtitle {
-	margin: 0;
-	color: var(--color-text-secondary);
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
 }
 
+/* ── Grid ── */
 .cheque_rooms {
-	display: grid;
-	justify-content: center;
-	gap: clamp(16px, 2vw, 24px);
+  display: grid;
+  gap: clamp(16px, 2.2vw, 22px);
 }
 
-.room-card {
-	background: var(--color-background-light);
-	border-radius: 18px;
-	border: 4px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
-	padding: clamp(16px, 2vw, 24px) clamp(18px, 2.4vw, 28px);
-	display: grid;
-	grid-template-columns: clamp(180px, 18vw, 240px) 1px minmax(0, 1fr) auto;
-	gap: clamp(16px, 2vw, 24px);
-	align-items: center;
-	box-shadow: var(--shadow-md);
-	width: 100%;
-	max-width: 980px;
-}
-
-.rooms-state {
-	background: var(--color-background-light);
-	border-radius: 14px;
-	padding: 20px 24px;
-	color: var(--color-text-primary);
-	text-align: center;
-	max-width: 420px;
-	margin: 0 auto;
-	box-shadow: var(--shadow-sm);
-}
-
-.room-media {
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
-}
-
-.room-title {
-	margin: 0;
-	font-size: clamp(16px, 1.8vw, 20px);
-	font-weight: 700;
-	color: var(--color-text-primary);
-}
-
-.room-image {
-	width: 200px;
-	height: 140px;
-	border-radius: 16px;
-	object-fit: cover;
-	box-shadow: var(--shadow-sm);
-}
-
-.room-image--contain {
-	object-fit: contain;
-	background: var(--color-background);
-	padding: 12px;
-}
-
-.room-card--brand .room-image {
-	width: 100%;
-	height: 160px;
-}
-
-.room-divider {
-	width: 1px;
-	height: 150px;
-	background: color-mix(in srgb, var(--color-primary) 35%, transparent);
-}
-
-.room-features {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: grid;
-	grid-template-columns: repeat(2, minmax(160px, 1fr));
-	gap: 12px 28px;
-	color: var(--color-text-secondary);
-	font-size: clamp(13px, 1.2vw, 14px);
-}
-
-.room-features li {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
-.room-icon {
-	width: 22px;
-	height: 22px;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	color: var(--color-text-primary);
-}
-
-.room-icon svg {
-	width: 20px;
-	height: 20px;
-	stroke: currentColor;
-	fill: none;
-	stroke-width: 1.6;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
-.room-cta {
-	border: none;
-	background: var(--color-primary);
-	color: var(--color-text-light);
-	padding: clamp(10px, 1vw, 12px) clamp(20px, 2.2vw, 28px);
-	border-radius: 999px;
-	font-family: "Chicago Police", sans-serif;
-	font-size: clamp(13px, 1.2vw, 15px);
-	font-weight: 600;
-	cursor: pointer;
-	box-shadow: var(--shadow-md);
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.room-cta:hover {
-	transform: translateY(-1px);
-	box-shadow: var(--shadow-lg);
-	background: var(--color-primary-dark);
-}
-
-/* ── Cards de producto (cabinas / opciones de viaje) ─────────────────────── */
-.room-card--product {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-background-light);
-    border-radius: 18px;
-    border: 4px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    max-width: 360px;
-    width: 100%;
+.cheque_rooms:has(.room-card--brand) {
+  grid-template-columns: 1fr;
+  max-width: 980px;
+  margin: 0 auto;
 }
 
 .cheque_rooms:has(.room-card--product) {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ====================================================================== */
+/* CARDS DE MARCA (servicios especiales)                                  */
+/* ====================================================================== */
+.room-card--brand {
+  display: grid;
+  grid-template-columns: 200px 1px minmax(0, 1fr) auto;
+  gap: clamp(16px, 2.4vw, 26px);
+  align-items: center;
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--detail-border);
+  border-radius: 18px;
+  background: var(--color-background);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.room-card--brand:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  box-shadow: var(--shadow-md);
+}
+
+.room-media {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.room-title {
+  margin: 0;
+  font-family: var(--detail-font-display);
+  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--detail-ink);
+}
+
+.room-image {
+  width: 100%;
+  height: 126px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+.room-image--contain {
+  object-fit: contain;
+  padding: 12px;
+  background: var(--detail-surface);
+}
+
+.room-card--brand .room-image {
+  height: 126px;
+}
+
+.room-divider {
+  width: 1px;
+  height: 126px;
+  background: var(--detail-border);
+}
+
+.room-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: 0.84rem;
+}
+
+.room-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.room-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  flex-shrink: 0;
+}
+
+.room-icon svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ====================================================================== */
+/* CARDS DE PRODUCTO (cabinas / opciones)                                 */
+/* ====================================================================== */
+.room-card--product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--detail-border);
+  border-radius: 18px;
+  background: var(--color-background);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.room-card--product:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  box-shadow: var(--shadow-md);
 }
 
 .room-product-image-wrap {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--detail-surface-strong);
 }
 
 .room-product-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .room-card--product:hover .room-product-image {
-    transform: scale(1.04);
+  transform: scale(1.04);
 }
 
 .room-product-body {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(10px, 1.2vw, 12px);
-    padding: clamp(14px, 1.6vw, 20px) clamp(16px, 1.8vw, 22px) clamp(16px, 1.8vw, 22px);
-    flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  padding: clamp(16px, 2vw, 20px);
 }
 
 .room-product-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .room-product-header .room-title {
-    font-size: clamp(15px, 1.6vw, 18px);
-    flex: 1;
-    min-width: 100px;
+  flex: 1;
+  min-width: 0;
 }
 
 .room-price {
-    font-size: clamp(0.78rem, 1.1vw, 0.85rem);
-    color: var(--color-text-secondary);
-    white-space: nowrap;
-    padding-top: 2px;
+  flex-shrink: 0;
+  font-family: 'Chicago Police', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--color-text-secondary);
 }
 
 .room-price strong {
-    display: block;
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
-    color: var(--color-primary-dark);
+  display: block;
+  margin-top: 2px;
+  font-family: var(--detail-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--detail-ink);
 }
 
 .room-product-desc {
-    margin: 0;
-    font-size: clamp(0.8rem, 1.1vw, 0.9rem);
-    color: var(--color-text-secondary);
-    line-height: 1.5;
-    flex: 1;
+  flex: 1;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
 }
 
-.room-card--product .room-cta {
-    margin-top: auto;
-    width: 100%;
+/* ── CTA ── */
+.room-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--detail-ink);
+  color: var(--color-text-light);
+  font-family: 'Chicago Police', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════ */
-/* RESPONSIVE BREAKPOINTS                                                     */
-/* ══════════════════════════════════════════════════════════════════════════ */
-
-/* ── 1200px: Desktop estándar ───────────────────────────────────────────── */
-@media (max-width: 1200px) {
-	.room-card {
-		max-width: 860px;
-		padding: 22px 24px;
-	}
-
-	.room-image {
-		width: 180px;
-		height: 130px;
-	}
-
-	.room-card--brand .room-image {
-		height: 145px;
-	}
+.room-cta:hover {
+  background: var(--color-primary);
+  color: var(--detail-ink);
+  transform: translateY(-1px);
 }
 
-/* ── 1100px: Pantallas medianas ─────────────────────────────────────────── */
+.room-cta:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ====================================================================== */
+/* RESPONSIVE                                                             */
+/* ====================================================================== */
 @media (max-width: 1100px) {
-	.room-card {
-		grid-template-columns: 200px 1px minmax(0, 1fr) auto;
-		gap: 20px;
-		max-width: 780px;
-	}
+  .room-card--brand {
+    grid-template-columns: 170px 1px minmax(0, 1fr) auto;
+  }
 
-	.room-image {
-		width: 160px;
-		height: 120px;
-	}
+  .room-card--brand .room-image {
+    height: 112px;
+  }
 
-	.room-card--brand .room-image {
-		height: 130px;
-	}
-
-	.room-features {
-		gap: 10px 20px;
-	}
-
-	.cheque_rooms:has(.room-card--product) {
-		grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
-	}
-
-	.room-product-image-wrap {
-		height: 185px;
-	}
+  .room-divider {
+    height: 112px;
+  }
 }
 
-/* ── 900px: Tablet landscape ────────────────────────────────────────────── */
 @media (max-width: 900px) {
-	.room-card {
-		grid-template-columns: 1fr;
-		justify-items: start;
-		padding: 20px;
-	}
+  .room-card--brand {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
 
-	.room-image {
-		width: 100%;
-		height: 180px;
-	}
+  .room-image,
+  .room-card--brand .room-image {
+    height: 180px;
+  }
 
-	.room-divider {
-		width: 100%;
-		height: 1px;
-	}
+  .room-divider {
+    width: 100%;
+    height: 1px;
+  }
 
-	.room-features {
-		grid-template-columns: repeat(2, 1fr);
-	}
-
-	.room-cta {
-		width: 100%;
-		text-align: center;
-	}
-
-	.cheque_rooms:has(.room-card--product) {
-		grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
-	}
+  .room-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* ── 768px: Tablet / móvil grande ──────────────────────────────────────── */
 @media (max-width: 768px) {
-	.container-rooms {
-		padding: 20px 0 36px;
-	}
+  .cheque_rooms:has(.room-card--product) {
+    grid-template-columns: 1fr;
+  }
 
-	.rooms-header {
-		margin-bottom: 14px;
-	}
+  .room-features {
+    grid-template-columns: 1fr;
+  }
 
-	.cheque_rooms {
-		gap: 18px;
-	}
+  .room-card--brand {
+    padding: 18px;
+  }
 
-	.room-card {
-		padding: 18px;
-		border-width: 3px;
-	}
-
-	.room-card--brand .room-image {
-		height: 140px;
-	}
-
-	.room-product-image-wrap {
-		height: 180px;
-	}
-
-	.room-product-body {
-		padding: 16px 18px 18px;
-	}
-
-	.cheque_rooms:has(.room-card--product) {
-		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-	}
-
-	.room-card--product {
-		max-width: 100%;
-	}
+  .room-product-image-wrap {
+    aspect-ratio: 16 / 9;
+  }
 }
 
-/* ── 600px: Móvil medio ─────────────────────────────────────────────────── */
-@media (max-width: 600px) {
-	.container-rooms {
-		padding: 16px 0 32px;
-	}
-
-	.room-card {
-		padding: 16px;
-		border-radius: 12px;
-	}
-
-	.room-features {
-		grid-template-columns: 1fr;
-	}
-
-	.rooms-title {
-		font-size: clamp(16px, 4vw, 20px);
-	}
-
-	.room-card--product {
-		max-width: 100%;
-		border-radius: 12px;
-	}
-
-	.room-product-image-wrap {
-		height: 170px;
-	}
-
-	.room-product-body {
-		padding: 16px;
-	}
-
-	.cheque_rooms:has(.room-card--product) {
-		grid-template-columns: 1fr;
-	}
-}
-
-/* ── 480px: Móvil pequeño ───────────────────────────────────────────────── */
 @media (max-width: 480px) {
-	.room-image {
-		height: 150px;
-	}
+  .room-image,
+  .room-card--brand .room-image {
+    height: 140px;
+  }
 
-	.room-card--brand .room-image {
-		height: 120px;
-	}
-
-	.room-card {
-		padding: 14px;
-		border-width: 2px;
-		border-radius: 10px;
-	}
-
-	.room-features {
-		gap: 8px 0;
-	}
-
-	.room-product-image-wrap {
-		height: 150px;
-	}
-
-	.room-product-body {
-		padding: 14px;
-		gap: 10px;
-	}
-
-	.room-cta {
-		padding: 10px 20px;
-	}
+  .room-cta {
+    padding: 10px 18px;
+  }
 }

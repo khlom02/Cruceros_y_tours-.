@@ -1,81 +1,107 @@
 /* ====================================================================== */
-/* DETALLES NAVIERAS */
+/* DETALLES NAVIERAS — Panel de datos del barco                           */
 /* ====================================================================== */
 
 .detalles-navieras {
-    background: rgba(6, 24, 44, 0.65);
-    border-radius: calc(var(--border-radius) * 2);
-    padding: 14px 16px;
-    display: grid;
-    gap: 10px;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--shadow-sm);
-    color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(18px, 2.4vw, 24px);
+  border-radius: var(--detail-radius-sm);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 48%),
+    linear-gradient(150deg, var(--detail-ink) 0%, var(--detail-ink-soft) 100%);
+  color: var(--color-text-light);
+  box-shadow: var(--shadow-md);
 }
 
 .detalles-navieras__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.detalles-navieras__row--flags {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
 }
 
 .detalles-navieras__item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    line-height: 1.1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-text-light) 14%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-text-light) 4%, transparent);
+}
+
+.detalles-navieras__item--flag {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
 }
 
 .detalles-navieras__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    color: #7bd6ff;
-    flex: 0 0 18px;
-}
-
-.detalles-navieras__text {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--color-primary);
+  flex-shrink: 0;
 }
 
 .detalles-navieras__icon--ok {
-    color: #31c776;
+  color: var(--color-primary);
 }
 
 .detalles-navieras__icon svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    display: block;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+.detalles-navieras__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
 }
 
 .detalles-navieras__value {
-    font-weight: 600;
-    color: #bfeaff;
-    line-height: 1.2;
+  font-family: var(--detail-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-text-light);
 }
 
 .detalles-navieras__label {
-    color: rgba(255, 255, 255, 0.86);
-    font-size: 0.88rem;
-    line-height: 1.2;
+  font-family: 'Chicago Police', sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text-light) 68%, transparent);
 }
 
+/* ====================================================================== */
+/* RESPONSIVE                                                             */
+/* ====================================================================== */
 @media (max-width: 768px) {
-    .detalles-navieras {
-        padding: 12px 14px;
-    }
+  .detalles-navieras__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-    .detalles-navieras__label {
-        font-size: 0.84rem;
-    }
+  .detalles-navieras__row--flags {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .detalles-navieras__row {
+    grid-template-columns: 1fr;
+  }
 }
