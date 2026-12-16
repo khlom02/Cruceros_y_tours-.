@@ -269,15 +269,15 @@ const Contacto = () => {
               <div className="location-info">
                 <div className="location-item mb-3">
                   <i className="bi bi-geo-alt-fill text-warning me-2"></i>
-                  <span>Calle Viajes 1234, Oficina 100,<br/>Ciudad Aventura, CA 98765</span>
+                  <span>Calle colombia de catia, apt 4,<br/>Ciudad Caracas, Venezuela</span>
                 </div>
                 <div className="location-item mb-3">
                   <i className="bi bi-telephone-fill text-warning me-2"></i>
-                  <span>+1 (800) 123-4567</span>
+                  <span>+58 414 278 3669</span>
                 </div>
                 <div className="location-item">
                   <i className="bi bi-envelope-fill text-warning me-2"></i>
-                  <span>info@travelagency.com</span>
+                  <span>crucerosytoursagencia@gmail.com</span>
                 </div>
               </div>
             </div>
